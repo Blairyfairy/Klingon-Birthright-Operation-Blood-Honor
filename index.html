@@ -1,0 +1,388 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthright: Operation Blood Honor</title>
+<meta name="description" content="An unofficial sci-fi crossover browser strategy game featuring a ten-chapter campaign, selectable spacecraft, character profiles and an interactive space scene.">
+<meta name="theme-color" content="#101722">
+<meta name="color-scheme" content="dark">
+<meta name="application-name" content="Birthright">
+<meta name="apple-mobile-web-app-title" content="Birthright">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://blairyfairy.github.io/Birthright-Operation-Blood-Honor/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Birthright">
+<meta property="og:title" content="Birthright: Operation Blood Honor">
+<meta property="og:description" content="An unofficial sci-fi crossover browser strategy game featuring a ten-chapter campaign, selectable spacecraft, character profiles and an interactive space scene.">
+<meta property="og:url" content="https://blairyfairy.github.io/Birthright-Operation-Blood-Honor/">
+<meta property="og:image" content="https://blairyfairy.github.io/Birthright-Operation-Blood-Honor/assets/social-preview.jpg">
+<meta property="og:image:secure_url" content="https://blairyfairy.github.io/Birthright-Operation-Blood-Honor/assets/social-preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cinematic fictional spacecraft campaign briefing in crimson and gold">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Birthright: Operation Blood Honor">
+<meta name="twitter:description" content="An unofficial sci-fi crossover browser strategy game featuring a ten-chapter campaign, selectable spacecraft, character profiles and an interactive space scene.">
+<meta name="twitter:image" content="https://blairyfairy.github.io/Birthright-Operation-Blood-Honor/assets/social-preview.jpg">
+<meta name="twitter:image:alt" content="Cinematic fictional spacecraft campaign briefing in crimson and gold">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Stable dark backing during scroll repaints. */
+html { background-color: #080c15; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Birthright: Operation Blood Honor", "description": "An unofficial sci-fi crossover browser strategy game featuring a ten-chapter campaign, selectable spacecraft, character profiles and an interactive space scene.", "url": "https://blairyfairy.github.io/Birthright-Operation-Blood-Honor/", "image": "https://blairyfairy.github.io/Birthright-Operation-Blood-Honor/assets/social-preview.jpg", "gamePlatform": "Web browser", "inLanguage": "en", "isAccessibleForFree": true}</script>
+</head><body><header><small>UNOFFICIAL CROSSOVER • CAMPAIGN SIMULATOR</small><h1>BIRTHRIGHT <em> / OPERATION BLOOD HONOR</em></h1><p>Honor. Freedom. The final frontier.</p><a class="herd-jump" href="#richard-herd-tribute">Richard Herd &amp; Klingon lore</a></header><main><section class="panel"><div class="bar"><b id="status"></b><button id="reset">Reset campaign</button></div><canvas id="space" width="1000" height="500" aria-label="Interactive perspective space scene"></canvas><p>FLIGHT DECK / Drag to orbit · Focus viewport and use arrow keys to rotate · Space for visual resonance pulse</p><div id="resources"></div><div class="commandline"><label>Simulation difficulty <select id="difficulty"><option value="1">Cadet</option><option value="2">Officer</option><option value="3">Elite</option></select></label><span id="stats"></span></div></section><section class="panel"><h2>Campaign command</h2><div id="missions" class="grid"></div><h3 id="missionTitle"></h3><div class="scene-pair"><figure><img id="scene" alt="Mission concept illustration"><figcaption id="sceneCaption"></figcaption></figure><figure><img id="secondaryScene" alt="Secondary campaign illustration"><figcaption id="secondaryCaption"></figcaption></figure></div><p id="story"></p><h3>Mission objectives</h3><ol id="objectives"></ol><p id="challenge"></p><div id="choices"></div><h3>Engineering &amp; support</h3><div id="support"></div><details><summary>Command event log</summary><ol id="log"></ol></details><p id="feedback" role="status"></p></section><section class="panel"><h2>Fleet & volunteer roster</h2><div id="fleet" class="grid"></div><div id="crew" class="grid"></div></section>
+<section id="richard-herd-tribute" class="panel herd-tribute" aria-labelledby="herd-title">
+  <div class="herd-heading">
+    <small>STAR TREK • ACTOR SPOTLIGHT</small>
+    <h2 id="herd-title">Richard Herd <span>1932–2020</span></h2>
+    <h3>L’Kor · The Klingon legacy of “Birthright”</h3>
+    <p>A tribute to the actor whose portrayal of a Khitomer survivor brought the conflicts of honor, family and cultural identity to life in <i>Star Trek: The Next Generation</i>.</p>
+  </div>
+  <div class="herd-feature">
+    <figure class="herd-image">
+      <a href="assets/Richard_Herd_2.png" target="_blank" rel="noopener"><img src="assets/Richard_Herd_2.png" width="1430" height="608" loading="eager" decoding="async" alt="Supplied search screenshot showing Richard Herd as the Klingon L’Kor and in other roles."></a>
+      <figcaption>Fan reference image supplied with the project · Select to view full size.</figcaption>
+    </figure>
+    <div class="herd-facts">
+      <dl>
+        <dt>Character</dt><dd>L’Kor · Klingon elder and survivor</dd>
+        <dt>Series</dt><dd>Star Trek: The Next Generation</dd>
+        <dt>Episodes</dt><dd>Season 6 · Episodes 16 &amp; 17</dd>
+        <dt>Original air dates</dt><dd>February 22 &amp; March 1, 1993</dd>
+        <dt>Setting</dt><dd>Carraya IV · 2369</dd>
+      </dl>
+      <a href="https://tv.apple.com/us/episode/birthright-pt-1/umc.cmc.3f8wf4lbvt1pdmvplojbxx79v" target="_blank" rel="noopener">Part I cast credits</a> · <a href="https://www.cygnus-x1.net/links/lcars/epsd-TNG6-17.php" target="_blank" rel="noopener">Part II episode guide</a>
+    </div>
+  </div>
+  <h3>Canon &amp; Klingon discussion points <span class="herd-muted">· Episode spoilers</span></h3>
+  <div class="herd-topics">
+    <article><h4>Honor and survival</h4><p>L’Kor and Gi’ral survived the Khitomer attack and remained at the concealed Romulan settlement rather than risk bringing disgrace upon their families.</p><p>Can surviving captivity be an act of honor rather than shame?</p></article>
+    <article><h4>Heritage and birthright</h4><p>Worf introduces the younger generation, including Toq, to Klingon customs and stories their parents withheld.</p><p>Should children inherit a culture, choose their own identity, or both?</p></article>
+    <article><h4>Peace across old divisions</h4><p>Tokath and Gi’ral’s daughter, Ba’el, embodies both Klingon and Romulan heritage. The settlement challenges Worf’s assumptions about his people's historic enemies.</p><p>What can coexistence teach both cultures about loyalty?</p></article>
+    <article><h4>Family, truth and freedom</h4><p>L’Kor confirms that Worf’s father, Mogh, died at Khitomer. Some young residents ultimately depart with Worf, while Ba’el stays.</p><p>How should personal freedom be balanced with the privacy and safety of a community?</p></article>
+    <article><h4>The Klingon warrior song</h4><p>Herd recalled working hard to learn the Klingon song. Across the two episodes, its use as a lullaby and a warrior anthem connects younger and older generations.</p><p>How does music preserve collective memory?</p></article>
+    <article><h4>Behind the performance</h4><p>In his 2013 interview, Herd disclosed that an early version of the script made L’Kor Worf’s father. The idea was abandoned; L’Kor is not Mogh in the finished episodes.</p><p>How would that alternate story have changed the meaning of honor?</p></article>
+  </div>
+  <p class="herd-note">Canon references: <a href="https://tng.trekcore.com/episodes/season6/6x17/617synopsis.html" target="_blank" rel="noopener">TrekCore episode synopsis</a> · <a href="https://www.startrek.com/news/catching-up-with-tng-voy-guest-richard-herd-pt-1" target="_blank" rel="noopener">Richard Herd interview, Part I</a> · <a href="https://www.durfee.net/startrek/TNG_0617.html" target="_blank" rel="noopener">Episode and character notes</a>.</p>
+  <div class="herd-legacy">
+    <article>
+      <h3>Beyond L’Kor · A career remembered</h3>
+      <p>Born September 26, 1932, in Boston, Massachusetts, Richard Herd built a career spanning stage, film and television. He died May 26, 2020, aged 87.</p>
+      <p>He returned to Star Trek as Admiral Owen Paris, Tom Paris’s father, in four <i>Voyager</i> episodes: “Pathfinder,” “Inside Man,” “Author, Author” and “Endgame.” His other screen credits include <i>T.J. Hooker</i>, <i>V</i>, <i>SeaQuest 2032</i> and <i>Seinfeld</i>. He also performed with the Enterprise Blues Band and recalled enjoying conversations with convention fans.</p>
+      <p class="herd-note"><a href="https://www.televisionacademy.com/bios/richard-herd" target="_blank" rel="noopener">Television Academy biography</a> · <a href="https://www.startrek.com/news/catching-up-with-tng-voy-guest-richard-herd-pt-2" target="_blank" rel="noopener">Richard Herd interview, Part II</a></p>
+    </article>
+    <figure class="herd-image">
+      <a href="assets/Richard_Herd.png" target="_blank" rel="noopener"><img src="assets/Richard_Herd.png" width="1506" height="1028" loading="eager" decoding="async" alt="Supplied search screenshot distinguishing the actor Richard Herd from a similarly named individual."></a>
+      <figcaption>Supplied background reference; AI-generated search text is not independent evidence of an identity or family connection. The actor’s verified biography is linked alongside.</figcaption>
+    </figure>
+  </div>
+  <div class="herd-legacy">
+    <figure class="herd-image">
+      <a href="assets/Richard_Herd_3.png" target="_blank" rel="noopener"><img src="assets/Richard_Herd_3.png" width="1562" height="738" loading="eager" decoding="async" alt="Supplied Richard Herd background research screenshot."></a>
+      <figcaption>Additional background reference supplied for discussion. AI-generated search summaries and estimated dates do not establish an identity or family connection.</figcaption>
+    </figure>
+    <figure class="herd-image">
+      <a href="assets/Richard_Herd_4.png" target="_blank" rel="noopener"><img src="assets/Richard_Herd_4.png" width="2048" height="861" loading="eager" decoding="async" alt="Supplied Richard Herd biographical research screenshot."></a>
+      <figcaption>Additional actor reference supplied for discussion; see the linked Television Academy biography for verified biographical information.</figcaption>
+    </figure>
+  </div>
+  <aside class="herd-canon"><h3>From canon to Operation Blood Honor</h3><p>The campaign’s themes of honor, freedom and the Carraya IV community invite discussion of the original episodes. Its missions, council decisions and crossover events are independently imagined fan fiction, not televised Star Trek canon, an official production, or an endorsement by Richard Herd.</p></aside>
+</section>
+<section class="panel"><h2>Visual archive</h2><div id="gallery" class="gallery"></div></section></main><footer>Fan-made fictional scenario • Not an official franchise production • All game mechanics are imaginary.</footer><script src="game.js"></script>
+<script>
+/* ==========================================
+   REPLACEMENT — LEFT SIDE FLOATING PLAYER
+   video: USACuJCrZPY
+   starts CLOSED / no autoplay until button click
+   button cycle:
+   ▶ open muted + play
+   🔊 unmute + play
+   🔇 mute + play
+   ✕ close completely / iframe removed
+   ========================================== */
+(function () {
+  const VIDEO_ID = 'USACuJCrZPY';
+  const MOBILE_BP = 900;
+
+  const PLAYER_ID = 'left-floating-player-2';
+  const BUTTON_ID = 'left-floating-button-2';
+  const FRAME_ID = 'left-floating-frame-2';
+  const STYLE_ID = 'left-floating-player-style-2';
+
+  function buildSrc(muted) {
+    return (
+      'https://www.youtube.com/embed/' + VIDEO_ID +
+      '?autoplay=1' +
+      '&mute=' + (muted ? '1' : '0') +
+      '&controls=1' +
+      '&loop=1' +
+      '&playlist=' + VIDEO_ID +
+      '&playsinline=1'
+    );
+  }
+
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
+
+  function removeOld() {
+    document.getElementById(PLAYER_ID)?.remove();
+    document.getElementById(BUTTON_ID)?.remove();
+    document.getElementById(STYLE_ID)?.remove();
+  }
+
+  function injectStyle() {
+    const style = document.createElement('style');
+    style.id = STYLE_ID;
+    style.textContent = `
+      #${PLAYER_ID} {
+        position: fixed !important;
+        left: 20px !important;
+        bottom: 70px !important;
+        width: 260px !important;
+        height: 150px !important;
+        z-index: 10000 !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.6) !important;
+        background: #000 !important;
+        touch-action: none !important;
+        display: none !important;
+      }
+
+      #${BUTTON_ID} {
+        position: fixed !important;
+        left: 20px !important;
+        bottom: 20px !important;
+        width: 52px !important;
+        height: 52px !important;
+        z-index: 10001 !important;
+        border-radius: 50% !important;
+        border: 1px solid rgba(240,239,244,0.35) !important;
+        background: rgba(58,62,59,0.92) !important;
+        color: #fff !important;
+        cursor: pointer !important;
+        font-size: 1.15rem !important;
+        font-weight: 700 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.45) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      @media (max-width: 900px) {
+        #${PLAYER_ID} {
+          width: min(260px, calc(100vw - 24px)) !important;
+          max-width: calc(100vw - 24px) !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function create() {
+    removeOld();
+    injectStyle();
+
+    const player = document.createElement('div');
+    player.id = PLAYER_ID;
+
+    const button = document.createElement('button');
+    button.id = BUTTON_ID;
+    button.type = 'button';
+
+    let phase = 'closed';
+    let dragging = false;
+    let startX = 0, startY = 0, originLeft = 0, originTop = 0;
+
+    function updateButtonVisual() {
+      if (phase === 'closed') {
+        button.textContent = '▶';
+        button.setAttribute('aria-label', 'Open and play video');
+        button.setAttribute('title', 'Open and play video');
+      }
+
+      if (phase === 'muted') {
+        button.textContent = '🔊';
+        button.setAttribute('aria-label', 'Unmute video');
+        button.setAttribute('title', 'Unmute video');
+      }
+
+      if (phase === 'unmuted') {
+        button.textContent = '🔇';
+        button.setAttribute('aria-label', 'Mute video');
+        button.setAttribute('title', 'Mute video');
+      }
+
+      if (phase === 'muted-ready-close') {
+        button.textContent = '✕';
+        button.setAttribute('aria-label', 'Close video');
+        button.setAttribute('title', 'Close video');
+      }
+    }
+
+    function renderIframe(muted) {
+      player.innerHTML = `
+        <iframe
+          id="${FRAME_ID}"
+          width="100%"
+          height="100%"
+          src="${buildSrc(muted)}"
+          frameborder="0"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      `;
+    }
+
+    function openMuted() {
+      phase = 'muted';
+      player.style.setProperty('display', 'block', 'important');
+      /* Prefer CSS bottom band on open if top was never set usefully. */
+      if (!player.style.top || player.style.top === 'auto') {
+        player.style.left = '20px';
+        player.style.bottom = '70px';
+        player.style.top = 'auto';
+      }
+      renderIframe(true);
+      updateButtonVisual();
+      const rect = player.getBoundingClientRect();
+      placeButton(rect.left, rect.top);
+    }
+
+    function unmute() {
+      phase = 'unmuted';
+      player.style.setProperty('display', 'block', 'important');
+      renderIframe(false);
+      updateButtonVisual();
+    }
+
+    function muteReadyClose() {
+      phase = 'muted-ready-close';
+      player.style.setProperty('display', 'block', 'important');
+      renderIframe(true);
+      updateButtonVisual();
+    }
+
+    function closeCompletely() {
+      phase = 'closed';
+      player.innerHTML = '';
+      player.style.setProperty('display', 'none', 'important');
+      updateButtonVisual();
+      /* Pin control to bottom-left corner of the viewport. */
+      button.style.left = '20px';
+      button.style.right = 'auto';
+      button.style.bottom = '20px';
+      button.style.top = 'auto';
+    }
+
+    function placeButton(left, top) {
+      /* Closed state: always true bottom-left corner (matches chevron bottom band). */
+      if (phase === 'closed') {
+        button.style.left = '20px';
+        button.style.right = 'auto';
+        button.style.bottom = '20px';
+        button.style.top = 'auto';
+        return;
+      }
+      const rect = player.getBoundingClientRect();
+      button.style.left = left + 'px';
+      button.style.top = (top + rect.height + 8) + 'px';
+      button.style.bottom = 'auto';
+    }
+
+    button.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (phase === 'closed') {
+        openMuted();
+        return;
+      }
+
+      if (phase === 'muted') {
+        unmute();
+        return;
+      }
+
+      if (phase === 'unmuted') {
+        muteReadyClose();
+        return;
+      }
+
+      if (phase === 'muted-ready-close') {
+        closeCompletely();
+        return;
+      }
+    });
+
+    function startDrag(x, y) {
+      if (window.innerWidth > MOBILE_BP || phase === 'closed') return;
+      const rect = player.getBoundingClientRect();
+      dragging = true;
+      startX = x;
+      startY = y;
+      originLeft = rect.left;
+      originTop = rect.top;
+    }
+
+    function moveDrag(x, y) {
+      if (!dragging) return;
+
+      const rect = player.getBoundingClientRect();
+      const nextLeft = clamp(originLeft + (x - startX), 8, window.innerWidth - rect.width - 8);
+      const nextTop = clamp(originTop + (y - startY), 8, window.innerHeight - rect.height - 56);
+
+      player.style.left = nextLeft + 'px';
+      player.style.top = nextTop + 'px';
+      player.style.bottom = 'auto';
+
+      placeButton(nextLeft, nextTop);
+    }
+
+    function endDrag() {
+      dragging = false;
+    }
+
+    player.addEventListener('touchstart', e => startDrag(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    player.addEventListener('touchmove', e => moveDrag(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    player.addEventListener('touchend', endDrag);
+    player.addEventListener('touchcancel', endDrag);
+
+    player.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+    window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+    window.addEventListener('mouseup', endDrag);
+
+    document.body.appendChild(player);
+    document.body.appendChild(button);
+
+    if (window.innerWidth <= MOBILE_BP) {
+      /* Park closed player off the default band; button is pinned bottom-left. */
+      const left = 12;
+      const top = Math.max(8, window.innerHeight - 220);
+      player.style.left = left + 'px';
+      player.style.top = top + 'px';
+      player.style.bottom = 'auto';
+    }
+
+    closeCompletely();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', create);
+  } else {
+    create();
+  }
+})();
+</script>
+</body></html>

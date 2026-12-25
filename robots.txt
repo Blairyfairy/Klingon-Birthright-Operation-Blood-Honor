@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://blairyfairy.github.io/Birthright-Operation-Blood-Honor/sitemap.xml
